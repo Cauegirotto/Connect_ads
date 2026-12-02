@@ -1,5 +1,7 @@
 # Render Blueprint — cria o site automaticamente a partir do GitHub.
-# O banco fica no Supabase: cole a URL dele em DATABASE_URL no painel do Render.
+# Banco: SQLite criado no build (migrate + seed). Volta ao estado do seed quando o
+# servidor gratuito reinicia — ideal para demonstração. Para dados permanentes,
+# adicione DATABASE_URL com a URL do Supabase (veja DEPLOY.md).
 services:
   - type: web
     name: connectads
@@ -17,7 +19,5 @@ services:
         generateValue: true
       - key: SERVE_MEDIA
         value: "True"
-      - key: DATABASE_URL
-        sync: false
       - key: SEED_PASSWORD
         sync: false

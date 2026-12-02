@@ -1,4 +1,8 @@
-# Colocar o ConnectAds no ar (Render + Supabase, grátis)
+# Colocar o ConnectAds no ar (Render, grátis)
+
+> **Modo rápido (demonstração):** só o Render. O banco SQLite é criado no build com os
+> dados do seed e volta ao estado inicial quando o servidor reinicia. Pule a etapa 2 (Supabase).
+> **Modo com dados permanentes:** siga a etapa 2 e adicione `DATABASE_URL` no Render.
 
 Tempo estimado: 20–30 minutos. Você vai precisar de 3 contas gratuitas: **GitHub**, **Supabase** e **Render**.
 
@@ -63,10 +67,10 @@ git push -u origin main
 
 1. Entre em https://render.com com sua conta do GitHub.
 2. **New → Blueprint** → escolha o repositório `connectads`.
-3. O Render lê o `render.yaml` e pede 2 valores:
-   - **DATABASE_URL** → cole a URL do Supabase (passo 2.6).
+3. O Render lê o `render.yaml` e pede:
    - **SEED_PASSWORD** → a senha que os logins de demonstração vão usar no site
      (ex.: algo só seu; **não use `teste12345`** em site público).
+   - *(Opcional, modo permanente)* depois de criado, em **Environment**, adicione **DATABASE_URL** com a URL do Supabase.
 4. Clique em **Apply**. O primeiro build leva uns 3–5 minutos
    (instala, aplica as migrations no Supabase e cria os dados de demonstração).
 5. Quando aparecer **Live**, abra o endereço `https://connectads-xxxx.onrender.com`.
