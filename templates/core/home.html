@@ -1,4 +1,5 @@
 {% extends "base/base.html" %}
+{% load static %}
 {% block title %}ConnectAds — Divulgação com criadores reais{% endblock %}
 {% block content %}
 
@@ -113,6 +114,21 @@
       <p class="mb-0 text-white-50">Crie a conta, complete o perfil e receba propostas de criadores validados.</p>
     </div>
     <a href="{% url 'accounts:register' %}" class="btn btn-cta-dark btn-lg px-4">Criar conta</a>
+  </div>
+</section>
+
+<!-- QR Code -->
+<section class="section pt-0">
+  <div class="qr-band">
+    <div class="qr-text">
+      <span class="qr-eyebrow"><i class="bi bi-phone"></i> Acesse pelo celular</span>
+      <h2 class="mb-2">Aponte a câmera e teste agora.</h2>
+      <p class="mb-3 text-white-50">Abra a ConnectAds no seu celular, entre como empresa ou divulgador e acompanhe o fluxo completo da campanha ao pagamento.</p>
+      <span class="qr-url">connectads.onrender.com</span>
+    </div>
+    <div class="qr-frame">
+      <img src="{% static 'img/qrcode-site.png' %}" alt="QR Code para acessar connectads.onrender.com" width="168" height="168">
+    </div>
   </div>
 </section>
 

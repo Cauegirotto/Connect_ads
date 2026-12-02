@@ -10,3 +10,4 @@ media/
 # Claude Code (local)
 .claude/settings.local.json
 CLAUDE.md
+.claude/
