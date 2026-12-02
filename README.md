@@ -4,6 +4,9 @@
 
 Projeto acadêmico (MVP) em **Django**. Foco: negócios locais contratando **micro influenciadores** de Instagram e TikTok.
 
+🌐 **Site no ar:** **https://connectads.onrender.com**
+<sub>Hospedagem gratuita: o primeiro acesso pode levar até 1 minuto para carregar. Os dados de demonstração são restaurados quando o servidor reinicia.</sub>
+
 ---
 
 ## O problema e a proposta
@@ -118,7 +121,7 @@ Atalho: `setup.bat` faz tudo isso (apaga e recria o banco local).
 
 ### Usuários de demonstração
 
-Criados pelo comando `seed`. Senha local: `teste12345`.
+Criados pelo comando `seed`. Senha local: `teste12345`. No site publicado a senha é outra (definida no deploy) e é informada na apresentação.
 
 | Papel | E-mail |
 |---|---|
