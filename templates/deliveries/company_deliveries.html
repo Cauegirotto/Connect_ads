@@ -1,0 +1,36 @@
+{% extends "base/base.html" %}
+{% block title %}Entregas Recebidas{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-4">Entregas para Revisar</h3>
+{% if deliveries %}
+<div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead><tr><th>Entrega</th><th>Divulgador</th><th>Campanha</th><th>Status</th><th>Enviado em</th><th>Ações</th></tr></thead>
+    <tbody>
+    {% for d in deliveries %}
+    <tr>
+      <td><a href="{% url 'deliveries:detail' d.pk %}" class="fw-semibold text-decoration-none">{{ d.title }}</a></td>
+      <td>{{ d.proposal.promoter.user.full_name }}</td>
+      <td><small>{{ d.proposal.campaign.name }}</small></td>
+      <td><span class="badge bg-{% if d.status == 'approved' %}success{% elif d.status == 'rejected' %}danger{% elif d.status == 'changes_requested' %}warning text-dark{% else %}info{% endif %}">{{ d.get_status_display }}</span></td>
+      <td><small>{{ d.created_at|date:"d/m/Y" }}</small></td>
+      <td>
+        <div class="btn-group btn-group-sm">
+          <a href="{% url 'deliveries:detail' d.pk %}" class="btn btn-outline-secondary">Ver</a>
+          {% if d.status in 'submitted,under_review' %}
+          <a href="{% url 'deliveries:approve' d.pk %}" class="btn btn-success" onclick="return confirm('Aprovar e liberar pagamento?')">Aprovar</a>
+          <a href="{% url 'deliveries:reject' d.pk %}" class="btn btn-outline-danger" onclick="return confirm('Recusar entrega?')">Recusar</a>
+          {% elif d.status == 'approved' %}
+          <a href="{% url 'reviews:create' d.proposal.pk %}" class="btn btn-outline-warning">Avaliar divulgador</a>
+          {% endif %}
+        </div>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="text-center py-5 text-muted"><i class="bi bi-inbox fs-1 d-block mb-3"></i><p>Nenhuma entrega recebida.</p></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base/base.html" %}
+{% block title %}Propostas Recebidas{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-4">Propostas Recebidas {% if campaign %}— {{ campaign.name }}{% endif %}</h3>
+{% if proposals %}
+<div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead><tr>{% if not campaign %}<th>Campanha</th>{% endif %}<th>Divulgador</th><th>Tipo</th><th>Valor</th><th>Prazo</th><th>Status</th><th>Ações</th></tr></thead>
+    <tbody>
+    {% for p in proposals %}
+    <tr>
+      {% if not campaign %}<td><small>{{ p.campaign.name }}</small></td>{% endif %}
+      <td><a href="{% url 'promoters:public_profile' p.promoter.pk %}" class="text-decoration-none fw-semibold">{{ p.promoter.user.full_name }}</a>
+        {% if p.promoter.is_verified %}<i class="bi bi-patch-check-fill text-success ms-1" title="Verificado"></i>{% endif %}
+        <a href="{% url 'insights:public' p.promoter.pk %}" class="small ms-1">insights</a>
+      </td>
+      <td><span class="badge bg-light text-dark">{{ p.promoter.get_promoter_type_display }}</span></td>
+      <td>{{ p.proposed_value|brl }}</td>
+      <td>{{ p.estimated_delivery_days }}d</td>
+      <td><span class="badge bg-{% if p.status == 'approved' %}success{% elif p.status == 'rejected' %}danger{% else %}warning text-dark{% endif %}">{{ p.get_status_display }}</span></td>
+      <td>
+        <div class="btn-group btn-group-sm">
+          <a href="{% url 'proposals:detail' p.pk %}" class="btn btn-outline-secondary">Ver</a>
+          {% if p.status == 'sent' %}
+          <a href="{% url 'proposals:approve' p.pk %}" class="btn btn-success" onclick="return confirm('Aprovar esta proposta?')">Aprovar</a>
+          <a href="{% url 'proposals:reject' p.pk %}" class="btn btn-outline-danger">Recusar</a>
+          {% endif %}
+          {% if p.status == 'approved' %}
+          <a href="{% url 'messaging:conversation' p.pk %}" class="btn btn-outline-primary"><i class="bi bi-chat-dots"></i></a>
+          {% endif %}
+        </div>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="text-center py-5 text-muted"><i class="bi bi-inbox fs-1 d-block mb-3"></i><p>Nenhuma proposta recebida ainda.</p></div>
+{% endif %}
+{% endblock %}

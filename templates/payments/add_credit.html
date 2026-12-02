@@ -1,0 +1,165 @@
+{% extends "base/base.html" %}
+{% block title %}Adicionar crédito{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+  <div>
+    <h3 class="fw-bold mb-1">Adicionar crédito</h3>
+    <p class="text-muted mb-0">Crédito usado para pagar as campanhas. O valor fica retido até você aprovar a entrega.</p>
+  </div>
+  <div class="card px-4 py-3 stat-card">
+    <div class="text-muted small">Crédito disponível</div>
+    <div class="fs-4 fw-bold text-success">{{ wallet.balance|brl }}</div>
+    {% if wallet.held_balance %}<div class="small text-warning">{{ wallet.held_balance|brl }} retido em campanhas</div>{% endif %}
+  </div>
+</div>
+
+{# Formulário 100% local: os campos não têm "name" e nada é enviado ao servidor. #}
+<form id="creditForm" class="row g-4" autocomplete="off" novalidate>
+  <div class="col-lg-8">
+    <div class="card p-4 mb-4">
+      <h5 class="fw-bold mb-3">1. Quanto deseja adicionar?</h5>
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        {% for v in quick_values %}
+        <button type="button" class="btn btn-outline-primary btn-sm js-quick" data-value="{{ v }}">{{ v|brl }}</button>
+        {% endfor %}
+      </div>
+      <div class="input-group input-group-lg" style="max-width: 320px;">
+        <span class="input-group-text">R$</span>
+        <input type="number" id="amount" class="form-control" min="50" step="0.01" placeholder="0,00">
+      </div>
+      <div class="form-text">Valor mínimo: R$ 50,00.</div>
+    </div>
+
+    <div class="card p-4">
+      <h5 class="fw-bold mb-3">2. Forma de pagamento</h5>
+      <ul class="nav nav-pills mb-4 gap-2" role="tablist">
+        <li class="nav-item"><button type="button" class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabPix" data-method="pix"><i class="bi bi-qr-code me-1"></i>Pix</button></li>
+        <li class="nav-item"><button type="button" class="nav-link" data-bs-toggle="pill" data-bs-target="#tabCard" data-method="card"><i class="bi bi-credit-card me-1"></i>Cartão de crédito</button></li>
+      </ul>
+
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="tabPix">
+          <div class="row g-4 align-items-center">
+            <div class="col-md-auto text-center">
+              <div class="pix-qr d-flex align-items-center justify-content-center"><i class="bi bi-qr-code"></i></div>
+            </div>
+            <div class="col">
+              <p class="mb-2"><strong>Aprovação na hora.</strong> O crédito entra assim que o Pix é confirmado.</p>
+              <ol class="small text-muted mb-3 ps-3">
+                <li>Clique em <em>Finalizar pagamento</em> para gerar o QR Code.</li>
+                <li>Abra o app do seu banco e escolha Pix &rarr; Ler QR Code.</li>
+                <li>Confirme o valor e pronto.</li>
+              </ol>
+              <label class="form-label small">Pix copia e cola</label>
+              <input type="text" class="form-control" value="Gerado após finalizar" disabled>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="tabCard">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Número do cartão</label>
+              <input type="text" id="cardNumber" class="form-control" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Nome impresso no cartão</label>
+              <input type="text" class="form-control text-uppercase" placeholder="NOME COMO NO CARTÃO">
+            </div>
+            <div class="col-6 col-md-4">
+              <label class="form-label">Validade</label>
+              <input type="text" id="cardExp" class="form-control" inputmode="numeric" maxlength="5" placeholder="MM/AA">
+            </div>
+            <div class="col-6 col-md-3">
+              <label class="form-label">CVV</label>
+              <input type="password" class="form-control" inputmode="numeric" maxlength="4" placeholder="•••">
+            </div>
+            <div class="col-md-5">
+              <label class="form-label">Parcelamento</label>
+              <select id="installments" class="form-select">
+                {% for n in installments %}<option value="{{ n }}">{{ n }}x sem juros</option>{% endfor %}
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card p-4 position-sticky" style="top: 90px;">
+      <h5 class="fw-bold mb-3">Resumo</h5>
+      <div class="d-flex justify-content-between small mb-2"><span class="text-muted">Crédito atual</span><span>{{ wallet.balance|brl }}</span></div>
+      <div class="d-flex justify-content-between small mb-2"><span class="text-muted">Valor a adicionar</span><span id="sumAmount">R$ 0,00</span></div>
+      <div class="d-flex justify-content-between small mb-2"><span class="text-muted">Forma</span><span id="sumMethod">Pix</span></div>
+      <div class="d-flex justify-content-between small mb-3 d-none" id="sumInstRow"><span class="text-muted">Parcelas</span><span id="sumInst">1x</span></div>
+      <hr>
+      <div class="d-flex justify-content-between fw-bold mb-4"><span>Novo crédito</span><span class="text-success" id="sumNew">{{ wallet.balance|brl }}</span></div>
+      <button type="submit" class="btn btn-primary w-100 btn-lg"><i class="bi bi-lock me-1"></i>Finalizar pagamento</button>
+      <p class="small text-muted text-center mt-3 mb-0"><i class="bi bi-shield-lock me-1"></i>Pagamento simulado nesta versão.</p>
+    </div>
+  </div>
+</form>
+
+<div class="modal fade" id="demoModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body p-4 text-center">
+        <i class="bi bi-info-circle fs-1 text-primary"></i>
+        <h5 class="fw-bold mt-2">Versão de demonstração</h5>
+        <p class="text-muted mb-4">O pagamento ainda não está integrado a um banco ou gateway. Nenhum valor foi cobrado e nenhum dado foi enviado.</p>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Entendi</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+  var current = {{ wallet.balance|stringformat:".2f" }};
+  var method = "pix";
+  var amount = document.getElementById("amount");
+  var inst = document.getElementById("installments");
+  function fmt(v) { return "R$ " + v.toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+
+  function refresh() {
+    var v = parseFloat(amount.value) || 0;
+    var n = parseInt(inst.value, 10) || 1;
+    document.getElementById("sumAmount").textContent = fmt(v);
+    document.getElementById("sumNew").textContent = fmt(current + v);
+    document.getElementById("sumMethod").textContent = method === "pix" ? "Pix" : "Cartão de crédito";
+    document.getElementById("sumInstRow").classList.toggle("d-none", method !== "card");
+    document.getElementById("sumInst").textContent = n + "x de " + fmt(v / n) + " sem juros";
+    Array.prototype.forEach.call(inst.options, function (o) {
+      var k = parseInt(o.value, 10);
+      o.textContent = v > 0 ? k + "x de " + fmt(v / k) + " sem juros" : k + "x sem juros";
+    });
+  }
+
+  document.querySelectorAll(".js-quick").forEach(function (b) {
+    b.addEventListener("click", function () { amount.value = b.dataset.value; refresh(); });
+  });
+  document.querySelectorAll("[data-method]").forEach(function (b) {
+    b.addEventListener("shown.bs.tab", function () { method = b.dataset.method; refresh(); });
+  });
+  amount.addEventListener("input", refresh);
+  inst.addEventListener("change", refresh);
+
+  document.getElementById("cardNumber").addEventListener("input", function (e) {
+    e.target.value = e.target.value.replace(/\D/g, "").slice(0, 16).replace(/(\d{4})(?=\d)/g, "$1 ");
+  });
+  document.getElementById("cardExp").addEventListener("input", function (e) {
+    var d = e.target.value.replace(/\D/g, "").slice(0, 4);
+    e.target.value = d.length > 2 ? d.slice(0, 2) + "/" + d.slice(2) : d;
+  });
+
+  document.getElementById("creditForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    bootstrap.Modal.getOrCreateInstance(document.getElementById("demoModal")).show();
+  });
+  refresh();
+})();
+</script>
+{% endblock %}

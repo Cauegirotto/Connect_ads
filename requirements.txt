@@ -1,0 +1,15 @@
+# ConnectAds — instale com: pip install -r requirements.txt
+Django>=5.0,<7
+python-decouple>=3.8
+Pillow>=10.4.0
+django-crispy-forms>=2.1
+crispy-bootstrap5>=2024.2
+django-extensions>=3.2.3
+django-cors-headers>=4.3.1
+pytest>=8.2
+pytest-django>=4.8
+# Produção (Render + Supabase)
+gunicorn>=23.0
+whitenoise>=6.7
+dj-database-url>=2.2
+psycopg[binary]>=3.2

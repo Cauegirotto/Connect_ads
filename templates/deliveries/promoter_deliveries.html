@@ -1,0 +1,28 @@
+{% extends "base/base.html" %}
+{% block title %}Minhas Entregas{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-4">Minhas Entregas</h3>
+{% if deliveries %}
+<div class="row g-3">
+  {% for d in deliveries %}
+  <div class="col-md-6">
+    <div class="card p-3 h-100">
+      <div class="d-flex justify-content-between mb-2">
+        <h6 class="fw-bold mb-0">{{ d.title }}</h6>
+        <span class="badge bg-{% if d.status == 'approved' %}success{% elif d.status == 'rejected' %}danger{% elif d.status == 'changes_requested' %}warning text-dark{% else %}primary{% endif %}">{{ d.get_status_display }}</span>
+      </div>
+      <p class="text-muted small mb-2">{{ d.proposal.campaign.name }}</p>
+      {% if d.feedback %}<p class="small text-muted fst-italic">Feedback: {{ d.feedback }}</p>{% endif %}
+      {% if d.status == 'approved' %}
+        <div class="mt-auto">
+          <a href="{% url 'reviews:create' d.proposal.pk %}" class="btn btn-outline-warning btn-sm">Avaliar empresa</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5 text-muted"><i class="bi bi-box-seam fs-1 d-block mb-3"></i><p>Nenhuma entrega enviada ainda.</p></div>
+{% endif %}
+{% endblock %}

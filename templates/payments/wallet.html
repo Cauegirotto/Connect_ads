@@ -1,0 +1,55 @@
+{% extends "base/base.html" %}
+{% block title %}Carteira Virtual{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h3 class="fw-bold mb-0">Carteira Virtual</h3>
+  {% if user.is_company %}
+  <a href="{% url 'payments:add_credit' %}" class="btn btn-primary"><i class="bi bi-plus-circle me-1"></i>Adicionar crédito</a>
+  {% elif user.is_promoter %}
+  <a href="{% url 'payments:withdraw' %}" class="btn btn-primary"><i class="bi bi-arrow-down-circle me-1"></i>Sacar</a>
+  {% endif %}
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card p-4 stat-card text-center">
+      <div class="text-muted small mb-1">Saldo disponível</div>
+      <div class="display-6 fw-bold text-success">{{ wallet.balance|brl }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-4 text-center">
+      <div class="text-muted small mb-1">Saldo retido</div>
+      <div class="display-6 fw-bold text-warning">{{ wallet.held_balance|brl }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-4 text-center">
+      <div class="text-muted small mb-1">{{ total_label }}</div>
+      <div class="display-6 fw-bold text-primary">{{ total_value|brl }}</div>
+    </div>
+  </div>
+</div>
+<div class="card p-4">
+  <h5 class="fw-bold mb-3">Histórico de transações</h5>
+  {% if transactions %}
+  <div class="table-responsive">
+    <table class="table table-sm align-middle">
+      <thead><tr><th>Data</th><th>Tipo</th><th>Descrição</th><th class="text-end">Valor</th><th class="text-end">Saldo após</th></tr></thead>
+      <tbody>
+      {% for t in transactions %}
+      <tr>
+        <td><small>{{ t.created_at|date:"d/m/Y H:i" }}</small></td>
+        <td><span class="badge text-bg-secondary">{{ t.get_transaction_type_display }}</span></td>
+        <td><small>{{ t.description }}</small></td>
+        <td class="text-end fw-semibold text-{% if t.transaction_type in 'deposit,payment_release' %}success{% else %}danger{% endif %}">{{ t.amount|brl }}</td>
+        <td class="text-end text-muted"><small>{{ t.balance_after|brl }}</small></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="text-muted text-center py-4">Nenhuma transação ainda.</p>
+  {% endif %}
+</div>
+{% endblock %}

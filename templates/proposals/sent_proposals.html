@@ -1,0 +1,35 @@
+{% extends "base/base.html" %}
+{% block title %}Minhas Propostas{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-4">Minhas Propostas</h3>
+{% if proposals %}
+<div class="row g-3">
+  {% for p in proposals %}
+  <div class="col-md-6">
+    <div class="card p-3 h-100">
+      <div class="d-flex justify-content-between mb-2">
+        <h6 class="fw-bold mb-0">{{ p.campaign.name }}</h6>
+        <span class="badge bg-{% if p.status == 'approved' %}success{% elif p.status == 'rejected' %}danger{% elif p.status == 'cancelled' %}secondary{% else %}primary{% endif %}">{{ p.get_status_display }}</span>
+      </div>
+      <p class="text-muted small mb-2">{{ p.campaign.company.company_name }}</p>
+      <p class="small">{{ p.proposed_value|brl }} · {{ p.estimated_delivery_days }} dias</p>
+      {% if p.status == 'approved' %}
+        <div class="mt-auto d-flex gap-2">
+          {% if p.can_submit_delivery %}
+          <a href="{% url 'deliveries:submit' p.pk %}" class="btn btn-primary btn-sm">Enviar entrega</a>
+          {% else %}
+          <a href="{% url 'deliveries:promoter_list' %}" class="btn btn-outline-secondary btn-sm">Ver entrega</a>
+          {% endif %}
+          <a href="{% url 'messaging:conversation' p.pk %}" class="btn btn-outline-primary btn-sm"><i class="bi bi-chat-dots"></i></a>
+        </div>
+      {% elif p.status == 'rejected' and p.rejection_reason %}
+        <small class="text-danger">Motivo: {{ p.rejection_reason }}</small>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5 text-muted"><i class="bi bi-send fs-1 d-block mb-3"></i><p>Você ainda não enviou propostas.</p><a href="{% url 'campaigns:list' %}" class="btn btn-primary">Ver campanhas</a></div>
+{% endif %}
+{% endblock %}

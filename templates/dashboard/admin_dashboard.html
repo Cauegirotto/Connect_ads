@@ -1,0 +1,63 @@
+{% extends "base/base.html" %}
+{% block title %}Admin Dashboard — ConnectAds{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3 class="fw-bold mb-0">Painel Administrativo</h3>
+  <a href="/admin/" class="btn btn-outline-dark btn-sm" target="_blank"><i class="bi bi-gear me-1"></i>Django Admin</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-2 col-6"><div class="card p-3 text-center"><div class="text-muted small">Usuários</div><div class="h4 fw-bold">{{ total_users }}</div></div></div>
+  <div class="col-md-2 col-6"><div class="card p-3 text-center"><div class="text-muted small">Empresas</div><div class="h4 fw-bold">{{ total_companies }}</div></div></div>
+  <div class="col-md-2 col-6"><div class="card p-3 text-center"><div class="text-muted small">Divulgadores</div><div class="h4 fw-bold">{{ total_promoters }}</div></div></div>
+  <div class="col-md-2 col-6"><div class="card p-3 text-center"><div class="text-muted small">Campanhas</div><div class="h4 fw-bold">{{ total_campaigns }}</div></div></div>
+  <div class="col-md-2 col-6"><div class="card p-3 text-center"><div class="text-muted small">Propostas</div><div class="h4 fw-bold">{{ total_proposals }}</div></div></div>
+  <div class="col-md-2 col-6"><div class="card p-3 text-center"><div class="text-muted small">Entregas</div><div class="h4 fw-bold">{{ total_deliveries }}</div></div></div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card p-4 text-center" style="border-left:4px solid var(--ca-aqua);">
+      <div class="text-muted small mb-1">Volume simulado</div>
+      <div class="display-6 fw-bold text-success">{{ volume_simulated|brl }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-4 text-center" style="border-left:4px solid var(--ca-primary);">
+      <div class="text-muted small mb-1">Comissão simulada</div>
+      <div class="display-6 fw-bold" style="color:var(--ca-primary);">{{ commission_simulated|brl }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-4 text-center" style="border-left:4px solid var(--ca-orchid);">
+      <div class="text-muted small mb-1">Campanhas abertas</div>
+      <div class="display-6 fw-bold text-warning">{{ open_campaigns }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h6 class="fw-bold mb-3">Usuários recentes</h6>
+      {% for u in recent_users %}
+      <div class="d-flex justify-content-between py-2 border-bottom">
+        <div><div class="small fw-semibold">{{ u.full_name }}</div><small class="text-muted">{{ u.email }}</small></div>
+        <span class="badge bg-{% if u.role == 'company' %}primary{% elif u.role == 'promoter' %}success{% else %}dark{% endif %}">{{ u.get_role_display }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h6 class="fw-bold mb-3">Entregas pendentes</h6>
+      {% for d in pending_deliveries %}
+      <div class="d-flex justify-content-between py-2 border-bottom">
+        <div><div class="small fw-semibold">{{ d.title }}</div><small class="text-muted">{{ d.proposal.campaign.name }}</small></div>
+        <a href="{% url 'deliveries:detail' d.pk %}" class="btn btn-sm btn-outline-primary">Ver</a>
+      </div>
+      {% empty %}<p class="text-muted text-center py-3 small">Nenhuma entrega pendente.</p>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

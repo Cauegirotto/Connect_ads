@@ -1,0 +1,25 @@
+{% extends "base/base.html" %}
+{% block title %}Mensagens{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-4">Mensagens</h3>
+{% if conversations %}
+<div class="list-group">
+  {% for conv in conversations %}
+  <a href="{% url 'messaging:conversation' conv.proposal.pk %}" class="list-group-item list-group-item-action p-3">
+    <div class="d-flex justify-content-between">
+      <div>
+        <div class="fw-semibold">{{ conv.proposal.campaign.name }}</div>
+        <small class="text-muted">
+          {% if user.is_company %}Com: {{ conv.promoter_user.full_name }}
+          {% else %}Com: {{ conv.company_user.full_name }}{% endif %}
+        </small>
+      </div>
+      <small class="text-muted">{{ conv.updated_at|date:"d/m/Y" }}</small>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5 text-muted"><i class="bi bi-chat-dots fs-1 d-block mb-3"></i><p>Nenhuma conversa ainda.</p></div>
+{% endif %}
+{% endblock %}

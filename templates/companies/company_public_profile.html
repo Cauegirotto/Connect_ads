@@ -1,0 +1,23 @@
+{% extends "base/base.html" %}
+{% block title %}{{ profile.company_name }}{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card p-4">
+    <div class="d-flex align-items-center gap-4 mb-4">
+      {% if profile.logo %}<img src="{{ profile.logo.url }}" width="80" height="80" class="rounded-circle object-fit-cover">{% endif %}
+      <div>
+        <h3 class="fw-bold mb-0">{{ profile.company_name }}
+          {% if profile.is_verified %}<span class="badge badge-verified ms-2"><i class="bi bi-patch-check"></i> Verificada</span>{% endif %}
+        </h3>
+        <p class="text-muted mb-0">{{ profile.segment }} | {{ profile.city }}, {{ profile.state }}</p>
+        <div class="text-warning">
+          {% for i in "12345" %}{% if forloop.counter <= profile.average_rating|floatformat:"0"|add:"0" %}★{% else %}☆{% endif %}{% endfor %}
+          <small class="text-muted">({{ profile.average_rating }})</small>
+        </div>
+      </div>
+    </div>
+    <p>{{ profile.description }}</p>
+    {% if profile.website %}<a href="{{ profile.website }}" target="_blank" class="btn btn-outline-primary btn-sm">Visitar site</a>{% endif %}
+  </div>
+</div>
+{% endblock %}

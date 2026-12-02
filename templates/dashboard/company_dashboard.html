@@ -1,0 +1,79 @@
+{% extends "base/base.html" %}
+{% block title %}Dashboard — Empresa{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h3 class="fw-bold mb-0">Olá, {{ profile.company_name }}!</h3>
+    <small class="text-muted">Painel da empresa</small>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'payments:add_credit' %}" class="btn btn-outline-primary"><i class="bi bi-wallet2 me-1"></i>Adicionar crédito</a>
+    <a href="{% url 'campaigns:create' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Nova campanha</a>
+  </div>
+</div>
+
+<div class="alert alert-light border d-flex justify-content-between align-items-center flex-wrap gap-2">
+  <div>
+    <strong>Plano {{ subscription.plan.name }}</strong> ·
+    {% if subscription.plan.max_campaigns %}{{ subscription.campaigns_remaining }} de {{ subscription.plan.max_campaigns }} campanhas restantes este mês{% else %}campanhas ilimitadas{% endif %} ·
+    comissão atual: <strong>{{ commission_percent }}%</strong> por lado
+  </div>
+  <a href="{% url 'plans:list' %}" class="btn btn-sm btn-outline-primary">Ver planos</a>
+</div>
+
+<!-- Stats -->
+<div class="row g-3 mb-4">
+  <div class="col-md-3 col-6"><div class="card p-3 stat-card text-center"><div class="text-muted small">Campanhas</div><div class="h4 fw-bold">{{ total_campaigns }}</div></div></div>
+  <div class="col-md-3 col-6"><div class="card p-3 text-center" style="border-left:4px solid var(--ca-aqua);"><div class="text-muted small">Abertas</div><div class="h4 fw-bold text-success">{{ open_campaigns }}</div></div></div>
+  <div class="col-md-3 col-6"><div class="card p-3 text-center" style="border-left:4px solid var(--ca-orchid);"><div class="text-muted small">Propostas pendentes</div><div class="h4 fw-bold text-warning">{{ pending_proposals }}</div></div></div>
+  <div class="col-md-3 col-6"><div class="card p-3 text-center" style="border-left:4px solid var(--ca-lilac);"><div class="text-muted small">Entregas para revisar</div><div class="h4 fw-bold text-danger">{{ pending_deliveries_count }}</div></div></div>
+</div>
+
+<div class="row g-3">
+  <!-- Recent campaigns -->
+  <div class="col-md-6">
+    <div class="card p-3">
+      <div class="d-flex justify-content-between mb-3">
+        <h6 class="fw-bold mb-0">Campanhas recentes</h6>
+        <a href="{% url 'campaigns:my_campaigns' %}" class="small">Ver todas</a>
+      </div>
+      {% for c in recent_campaigns %}
+      <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+        <div><div class="fw-semibold small">{{ c.name }}</div><small class="text-muted">{{ c.created_at|date:"d/m/Y" }}</small></div>
+        <span class="badge bg-{% if c.status == 'open' %}success{% elif c.status == 'draft' %}secondary{% else %}primary{% endif %}">{{ c.get_status_display }}</span>
+      </div>
+      {% empty %}<p class="text-muted text-center py-3 small">Nenhuma campanha ainda.</p>{% endfor %}
+    </div>
+  </div>
+  <!-- Pending deliveries -->
+  <div class="col-md-6">
+    <div class="card p-3">
+      <div class="d-flex justify-content-between mb-3">
+        <h6 class="fw-bold mb-0">Entregas para revisar</h6>
+        <a href="{% url 'deliveries:company_list' %}" class="small">Ver todas</a>
+      </div>
+      {% for d in pending_deliveries %}
+      <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+        <div><div class="fw-semibold small">{{ d.title }}</div><small class="text-muted">{{ d.proposal.promoter.user.full_name }}</small></div>
+        <a href="{% url 'deliveries:detail' d.pk %}" class="btn btn-sm btn-outline-primary">Ver</a>
+      </div>
+      {% empty %}<p class="text-muted text-center py-3 small">Nenhuma entrega pendente.</p>{% endfor %}
+    </div>
+  </div>
+  <!-- Notifications -->
+  <div class="col-12">
+    <div class="card p-3">
+      <div class="d-flex justify-content-between mb-2">
+        <h6 class="fw-bold mb-0">Notificações recentes</h6>
+        <a href="{% url 'notifications:list' %}" class="small">Ver todas</a>
+      </div>
+      {% for n in notifications %}
+      <div class="d-flex align-items-start gap-3 py-2 border-bottom">
+        <span class="notification-dot mt-2"></span>
+        <div><div class="small fw-semibold">{{ n.title }}</div><small class="text-muted">{{ n.message|truncatechars:80 }}</small></div>
+      </div>
+      {% empty %}<p class="text-muted text-center py-3 small">Sem notificações.</p>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

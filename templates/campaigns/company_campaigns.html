@@ -1,0 +1,38 @@
+{% extends "base/base.html" %}
+{% block title %}Minhas Campanhas{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3 class="fw-bold mb-0">Minhas Campanhas</h3>
+  <a href="{% url 'campaigns:create' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Nova campanha</a>
+</div>
+{% if campaigns %}
+<div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead><tr><th>Nome</th><th>Status</th><th>Propostas</th><th>Orçamento</th><th>Encerra</th><th>Ações</th></tr></thead>
+    <tbody>
+    {% for c in campaigns %}
+    <tr>
+      <td><a href="{% url 'campaigns:detail' c.pk %}" class="fw-semibold text-decoration-none">{{ c.name }}</a>
+        {% if c.is_featured %}<span class="badge bg-warning text-dark ms-1"><i class="bi bi-star-fill me-1"></i>Destaque</span>{% endif %}
+      </td>
+      <td><span class="badge bg-{% if c.status == 'open' %}success{% elif c.status == 'draft' %}secondary{% elif c.status == 'in_progress' %}primary{% elif c.status == 'completed' %}info{% else %}danger{% endif %}">{{ c.get_status_display }}</span></td>
+      <td><a href="{% url 'proposals:received_by_campaign' c.pk %}">{{ c.proposals.count }}</a></td>
+      <td>{{ c.budget|brl }}</td>
+      <td>{{ c.end_date }}</td>
+      <td>
+        <div class="btn-group btn-group-sm">
+          {% if c.status == 'draft' %}<a href="{% url 'campaigns:publish' c.pk %}" class="btn btn-success" onclick="return confirm('Publicar campanha?')">Publicar</a>{% endif %}
+          {% if c.status == 'open' %}<a href="{% url 'campaigns:feature' c.pk %}" class="btn btn-outline-warning">{% if c.is_featured %}Remover destaque{% else %}⭐ Destacar{% endif %}</a>{% endif %}
+          {% if c.status in 'draft,open' %}<a href="{% url 'campaigns:edit' c.pk %}" class="btn btn-outline-primary">Editar</a>{% endif %}
+          {% if c.status in 'draft,open' %}<a href="{% url 'campaigns:cancel' c.pk %}" class="btn btn-outline-danger" onclick="return confirm('Cancelar campanha?')">Cancelar</a>{% endif %}
+        </div>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="text-center py-5 text-muted"><i class="bi bi-megaphone fs-1 d-block mb-3"></i><p>Nenhuma campanha criada ainda.</p></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base/base.html" %}
+{% block title %}Campanhas — ConnectAds{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3 class="fw-bold mb-0">Campanhas abertas</h3>
+  {% if user.is_authenticated and user.is_company %}
+    <a href="{% url 'campaigns:create' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Nova campanha</a>
+  {% endif %}
+</div>
+
+<!-- Filtros -->
+<div class="card mb-4 p-3">
+  <form method="get" class="row g-2 align-items-end">
+    <div class="col-md-4">
+      <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Buscar campanhas...">
+    </div>
+    <div class="col-md-3">
+      <select name="category" class="form-select">
+        <option value="">Todas as categorias</option>
+        {% for cat in categories %}<option value="{{ cat.pk }}" {% if selected_category == cat.pk|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <select name="promoter_type" class="form-select">
+        <option value="">Qualquer divulgador</option>
+        {% for val, label in promoter_types %}<option value="{{ val }}" {% if selected_type == val %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <button class="btn btn-outline-primary w-100">Filtrar</button>
+    </div>
+  </form>
+</div>
+
+{% if campaigns %}
+<div class="row g-3">
+  {% for campaign in campaigns %}
+  <div class="col-md-4">
+    <div class="card h-100 {% if campaign.is_featured %}border-warning{% endif %}">
+      {% if campaign.is_featured %}<div class="card-header bg-warning text-dark small fw-bold"><i class="bi bi-star-fill me-1"></i>Destaque</div>{% endif %}
+      <div class="card-body">
+        <div class="d-flex justify-content-between mb-2">
+          <span class="badge bg-primary">{{ campaign.get_promoter_type_display }}</span>
+          {% if campaign.category %}<span class="badge bg-light text-dark">{{ campaign.category.name }}</span>{% endif %}
+        </div>
+        <h5 class="card-title fw-bold">{{ campaign.name }}</h5>
+        <p class="text-muted small">{{ campaign.company.company_name }}</p>
+        <p class="card-text small">{{ campaign.description|truncatechars:100 }}</p>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <span class="fw-bold text-success">{{ campaign.budget_per_promoter|default:campaign.budget|brl }}</span>
+          <small class="text-muted">{{ campaign.promoters_needed }} vaga{{ campaign.promoters_needed|pluralize }}</small>
+        </div>
+      </div>
+      <div class="card-footer bg-transparent">
+        <a href="{% url 'campaigns:detail' campaign.pk %}" class="btn btn-outline-primary btn-sm w-100">Ver detalhes</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5 text-muted"><i class="bi bi-search fs-1 d-block mb-3"></i><p>Nenhuma campanha encontrada.</p></div>
+{% endif %}
+{% endblock %}

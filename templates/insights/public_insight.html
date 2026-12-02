@@ -1,0 +1,60 @@
+{% extends "base/base.html" %}
+{% block title %}Insights — {{ promoter.user.full_name }}{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex align-items-center gap-3 mb-4">
+    <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white fw-bold fs-2" style="width:60px;height:60px;">
+      {{ promoter.user.full_name|first }}
+    </div>
+    <div>
+      <h4 class="fw-bold mb-0">{{ promoter.user.full_name }}
+        {% if promoter.is_verified %}<span class="badge bg-success ms-2"><i class="bi bi-patch-check"></i> Verificado</span>{% endif %}
+      </h4>
+      <span class="badge bg-primary">{{ promoter.get_promoter_type_display }}</span>
+    </div>
+  </div>
+
+  {% if insights %}
+    {% for insight in insights %}
+    <div class="card p-4 mb-3">
+      <h6 class="fw-bold mb-3">{{ insight.get_platform_display }} — {{ insight.social_handle }}</h6>
+      <div class="row g-3 text-center">
+        <div class="col-md-3 col-6">
+          <div class="card bg-light p-3 border-0">
+            <div class="h4 fw-bold text-primary">{{ insight.declared_followers|floatformat:"0" }}</div>
+            <small class="text-muted">Seguidores</small>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="card bg-light p-3 border-0">
+            <div class="h4 fw-bold text-success">{{ insight.declared_avg_likes }}</div>
+            <small class="text-muted">Média de curtidas</small>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="card bg-light p-3 border-0">
+            <div class="h4 fw-bold text-warning">{{ insight.declared_engagement_rate }}%</div>
+            <small class="text-muted">Engajamento</small>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="card bg-light p-3 border-0">
+            <div class="h4 fw-bold text-{% if insight.fake_followers_score < 30 %}success{% else %}danger{% endif %}">
+              {{ insight.fake_followers_score|default:"0" }}%
+            </div>
+            <small class="text-muted">Score seguidores falsos</small>
+          </div>
+        </div>
+      </div>
+      <div class="mt-3">
+        <span class="badge bg-{% if insight.engagement_is_consistent %}success{% else %}warning text-dark{% endif %}">
+          {% if insight.engagement_is_consistent %}✅ Engajamento consistente{% else %}⚠️ Engajamento irregular{% endif %}
+        </span>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="alert alert-info">Este influenciador ainda não validou seus insights.</div>
+  {% endif %}
+</div>
+{% endblock %}

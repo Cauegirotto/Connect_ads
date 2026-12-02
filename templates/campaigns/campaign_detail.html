@@ -1,0 +1,48 @@
+{% extends "base/base.html" %}
+{% block title %}{{ campaign.name }}{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <div class="card p-4 mb-3">
+      <div class="d-flex justify-content-between mb-3">
+        <span class="badge bg-success">{{ campaign.get_status_display }}</span>
+        <span class="badge bg-primary">{{ campaign.get_promoter_type_display }}</span>
+      </div>
+      <h2 class="fw-bold">{{ campaign.name }}</h2>
+      <p class="text-muted">por <a href="{% url 'companies:public_profile' campaign.company.pk %}">{{ campaign.company.company_name }}</a></p>
+      <hr>
+      <h6 class="fw-bold">Produto / Serviço</h6><p>{{ campaign.product_service }}</p>
+      <h6 class="fw-bold">Descrição</h6><p>{{ campaign.description }}</p>
+      <h6 class="fw-bold">Objetivo</h6><p>{{ campaign.objective }}</p>
+      {% if campaign.rules %}<h6 class="fw-bold">Regras</h6><p>{{ campaign.rules }}</p>{% endif %}
+      {% if campaign.product_link %}<a href="{{ campaign.product_link }}" target="_blank" class="btn btn-outline-primary btn-sm">Ver produto/serviço</a>{% endif %}
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-4 mb-3">
+      <h6 class="fw-bold mb-3">Informações</h6>
+      <ul class="list-unstyled">
+        <li class="mb-2"><i class="bi bi-cash-coin me-2 text-success"></i><strong>Orçamento:</strong> {{ campaign.budget|brl }}</li>
+        {% if campaign.budget_per_promoter %}<li class="mb-2"><i class="bi bi-person-check me-2"></i><strong>Por divulgador:</strong> {{ campaign.budget_per_promoter|brl }}</li>{% endif %}
+        <li class="mb-2"><i class="bi bi-people me-2"></i><strong>Vagas:</strong> {{ campaign.promoters_needed }}</li>
+        <li class="mb-2"><i class="bi bi-calendar me-2"></i><strong>Início:</strong> {{ campaign.start_date }}</li>
+        <li class="mb-2"><i class="bi bi-calendar-x me-2"></i><strong>Fim:</strong> {{ campaign.end_date }}</li>
+      </ul>
+    </div>
+    {% if user.is_authenticated and user.is_promoter %}
+      <div class="card p-4">
+        {% if user_proposal %}
+          <div class="alert alert-info mb-0">
+            <i class="bi bi-check-circle me-2"></i>Você já enviou uma proposta.<br>
+            <span class="badge bg-primary mt-1">{{ user_proposal.get_status_display }}</span>
+          </div>
+        {% elif campaign.status == 'open' %}
+          <a href="{% url 'proposals:send' campaign.pk %}" class="btn btn-primary w-100">
+            <i class="bi bi-send me-2"></i>Enviar proposta
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

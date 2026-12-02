@@ -1,0 +1,37 @@
+{% extends "base/base.html" %}
+{% block title %}Detalhes da Entrega{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+  <div class="col-md-8">
+    <div class="card p-4">
+      <div class="d-flex justify-content-between mb-3">
+        <h4 class="fw-bold">{{ delivery.title }}</h4>
+        <span class="badge bg-primary">{{ delivery.get_status_display }}</span>
+      </div>
+      <p><strong>Campanha:</strong> {{ delivery.proposal.campaign.name }}</p>
+      <p><strong>Divulgador:</strong> {{ delivery.proposal.promoter.user.full_name }}</p>
+      <hr>
+      <h6 class="fw-bold">Descrição</h6>
+      <p>{{ delivery.description }}</p>
+      {% if delivery.delivery_link %}<p><strong>Link:</strong> <a href="{{ delivery.delivery_link }}" target="_blank">{{ delivery.delivery_link }}</a></p>{% endif %}
+      {% if delivery.attachment %}<p><a href="{{ delivery.attachment.url }}" class="btn btn-outline-secondary btn-sm">Baixar arquivo</a></p>{% endif %}
+      {% if delivery.screenshots %}<img src="{{ delivery.screenshots.url }}" class="img-fluid rounded mb-3" style="max-height:300px;">{% endif %}
+      {% if delivery.feedback %}<div class="alert alert-warning"><strong>Feedback:</strong> {{ delivery.feedback }}</div>{% endif %}
+      {% if is_company and delivery.status in 'submitted,under_review' %}
+      <div class="d-flex gap-2 mt-3">
+        <a href="{% url 'deliveries:approve' delivery.pk %}" class="btn btn-success" onclick="return confirm('Aprovar e liberar pagamento?')"><i class="bi bi-check-lg me-1"></i>Aprovar</a>
+        <button class="btn btn-warning text-dark" data-bs-toggle="collapse" data-bs-target="#feedbackForm">Solicitar ajuste</button>
+        <a href="{% url 'deliveries:reject' delivery.pk %}" class="btn btn-outline-danger" onclick="return confirm('Recusar?')">Recusar</a>
+      </div>
+      <div class="collapse mt-3" id="feedbackForm">
+        <form method="post" action="{% url 'deliveries:request_changes' delivery.pk %}">
+          {% csrf_token %}
+          {{ feedback_form.feedback }}
+          <button class="btn btn-warning text-dark mt-2">Enviar ajuste</button>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

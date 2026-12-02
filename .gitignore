@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+.env
+staticfiles/
+media/
+*.zip
+
+# Claude Code (local)
+.claude/settings.local.json

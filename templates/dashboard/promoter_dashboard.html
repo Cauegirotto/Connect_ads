@@ -1,0 +1,70 @@
+{% extends "base/base.html" %}
+{% block title %}Dashboard — Divulgador{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h3 class="fw-bold mb-0">Olá, {{ user.full_name }}!</h3>
+    <small class="text-muted">{{ profile.get_promoter_type_display }} {% if profile.is_verified %}<span class="badge bg-success ms-1"><i class="bi bi-patch-check"></i> Verificado</span>{% endif %}</small>
+  </div>
+  <a href="{% url 'campaigns:list' %}" class="btn btn-primary"><i class="bi bi-search me-1"></i>Buscar campanhas</a>
+</div>
+
+<!-- Stats -->
+<div class="row g-3 mb-4">
+  <div class="col-md-3 col-6"><div class="card p-3 stat-card text-center"><div class="text-muted small">Propostas enviadas</div><div class="h4 fw-bold">{{ sent_proposals }}</div></div></div>
+  <div class="col-md-3 col-6"><div class="card p-3 text-center" style="border-left:4px solid var(--ca-aqua);"><div class="text-muted small">Aprovadas</div><div class="h4 fw-bold text-success">{{ approved_proposals }}</div></div></div>
+  <div class="col-md-3 col-6"><div class="card p-3 text-center" style="border-left:4px solid var(--ca-mist);"><div class="text-muted small">Entregas aprovadas</div><div class="h4 fw-bold text-info">{{ approved_deliveries }}</div></div></div>
+  <div class="col-md-3 col-6"><div class="card p-3 text-center" style="border-left:4px solid var(--ca-aqua);"><div class="text-muted small">Saldo disponível</div><div class="h4 fw-bold text-success">{{ wallet.balance|brl }}</div><a href="{% url 'payments:withdraw' %}" class="small">Sacar</a></div></div>
+</div>
+
+<div class="row g-3">
+  <!-- Open campaigns -->
+  <div class="col-md-6">
+    <div class="card p-3">
+      <div class="d-flex justify-content-between mb-3">
+        <h6 class="fw-bold mb-0">Campanhas abertas</h6>
+        <a href="{% url 'campaigns:list' %}" class="small">Ver todas</a>
+      </div>
+      {% for c in open_campaigns %}
+      <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+        <div>
+          <div class="fw-semibold small">{{ c.name }}</div>
+          <small class="text-muted">{{ c.company.company_name }} · {{ c.budget_per_promoter|default:c.budget|brl }}</small>
+        </div>
+        <a href="{% url 'campaigns:detail' c.pk %}" class="btn btn-sm btn-outline-primary">Ver</a>
+      </div>
+      {% empty %}<p class="text-muted text-center py-3 small">Nenhuma campanha aberta.</p>{% endfor %}
+    </div>
+  </div>
+  <!-- Recent proposals -->
+  <div class="col-md-6">
+    <div class="card p-3">
+      <div class="d-flex justify-content-between mb-3">
+        <h6 class="fw-bold mb-0">Minhas propostas recentes</h6>
+        <a href="{% url 'proposals:sent' %}" class="small">Ver todas</a>
+      </div>
+      {% for p in recent_proposals %}
+      <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+        <div><div class="fw-semibold small">{{ p.campaign.name }}</div><small class="text-muted">{{ p.proposed_value|brl }}</small></div>
+        <span class="badge bg-{% if p.status == 'approved' %}success{% elif p.status == 'rejected' %}danger{% else %}warning text-dark{% endif %}">{{ p.get_status_display }}</span>
+      </div>
+      {% empty %}<p class="text-muted text-center py-3 small">Nenhuma proposta ainda.</p>{% endfor %}
+    </div>
+  </div>
+  <!-- Notifications -->
+  <div class="col-12">
+    <div class="card p-3">
+      <div class="d-flex justify-content-between mb-2">
+        <h6 class="fw-bold mb-0">Notificações</h6>
+        <a href="{% url 'notifications:list' %}" class="small">Ver todas</a>
+      </div>
+      {% for n in notifications %}
+      <div class="d-flex align-items-start gap-3 py-2 border-bottom">
+        <span class="notification-dot mt-2"></span>
+        <div><div class="small fw-semibold">{{ n.title }}</div><small class="text-muted">{{ n.message|truncatechars:80 }}</small></div>
+      </div>
+      {% empty %}<p class="text-muted text-center py-3 small">Sem notificações novas.</p>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends "base/base.html" %}
+{% block title %}ConnectAds — Divulgação com criadores reais{% endblock %}
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+  <div class="row align-items-center g-5">
+    <div class="col-lg-6">
+      <h1 class="hero-title">Divulgação com criadores reais, paga só na entrega.</h1>
+      <p class="hero-lead">A ConnectAds conecta empresas a micro influenciadores e gestores de tráfego. O valor fica retido na plataforma e é liberado quando você aprova a entrega.</p>
+      <div class="d-flex flex-wrap gap-3 mt-4">
+        <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-lg px-4">Criar conta</a>
+        <a href="{% url 'campaigns:list' %}" class="btn btn-outline-secondary btn-lg px-4">Ver campanhas</a>
+      </div>
+      <ul class="hero-facts">
+        <li><i class="bi bi-shield-check"></i> Valor retido até a entrega ser aprovada</li>
+        <li><i class="bi bi-patch-check"></i> Audiência validada por insights antes da contratação</li>
+        <li><i class="bi bi-receipt"></i> O divulgador vê o valor líquido antes de aceitar</li>
+      </ul>
+    </div>
+    <div class="col-lg-6">
+      <div class="pills" aria-label="Fluxo: campanha, proposta, entrega e pagamento">
+        <div class="pill pill-1"><span>Campanha</span></div>
+        <div class="pill pill-2"><span>Proposta</span></div>
+        <div class="pill pill-3"><span>Entrega</span></div>
+        <div class="pill pill-4"><span>Pagamento</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Como funciona -->
+<section class="section">
+  <h2 class="section-title">Do briefing ao pagamento</h2>
+  <p class="text-muted mb-4">Cada lado acompanha o mesmo fluxo, com as mesmas regras.</p>
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="profile">
+        <h4 class="h5 fw-bold mb-0">Para empresas</h4>
+        <ol class="flow">
+          <li>Publique a campanha com orçamento, prazo e regras.</li>
+          <li>Compare propostas e consulte os insights de cada perfil.</li>
+          <li>Aprove a proposta: o valor fica retido na plataforma.</li>
+          <li>Aprove a entrega e o pagamento é liberado.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="profile">
+        <h4 class="h5 fw-bold mb-0">Para divulgadores</h4>
+        <ol class="flow">
+          <li>Complete o perfil e valide seus insights para ganhar o selo.</li>
+          <li>Escolha campanhas do seu nicho e envie sua proposta.</li>
+          <li>Veja o valor líquido, já descontada a taxa, antes de enviar.</li>
+          <li>Entregue com link e prints e receba na carteira.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Perfis -->
+<section class="section">
+  <h2 class="section-title">Quem divulga na plataforma</h2>
+  <p class="text-muted mb-4">Três perfis, com foco em quem tem audiência de nicho.</p>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="profile featured">
+        <i class="bi bi-stars"></i>
+        <h4 class="h5 fw-bold mt-3">Micro influenciador</h4>
+        <p class="text-muted mb-3">De 10 mil a 100 mil seguidores. Audiência de nicho, proximidade com o público e cachê acessível.</p>
+        <span class="badge bg-primary">Foco da plataforma</span>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="profile">
+        <i class="bi bi-graph-up-arrow"></i>
+        <h4 class="h5 fw-bold mt-3">Gestor de tráfego</h4>
+        <p class="text-muted mb-0">Anúncios pagos em Meta Ads, Google Ads e TikTok Ads, com foco em conversão e métricas.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="profile">
+        <i class="bi bi-broadcast"></i>
+        <h4 class="h5 fw-bold mt-3">Macro influenciador</h4>
+        <p class="text-muted mb-0">Acima de 100 mil seguidores. Alcance amplo para campanhas de reconhecimento de marca.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Planos -->
+<section class="section">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+      <h2 class="section-title mb-1">Planos para empresas</h2>
+      <p class="text-muted mb-0">A taxa por transação diminui conforme você publica mais campanhas no mês.</p>
+    </div>
+    <a href="{% url 'plans:list' %}" class="btn btn-outline-primary">Comparar planos</a>
+  </div>
+  <div class="plan-strip">
+    <div><div class="text-muted small">Free</div><div class="plan-price">R$ 0</div><div class="small mt-1">4 campanhas por mês</div></div>
+    <div><div class="text-muted small">Essential</div><div class="plan-price">R$ 69,90</div><div class="small mt-1">12 campanhas por mês e destaque</div></div>
+    <div><div class="text-muted small">Deluxe Plus</div><div class="plan-price">R$ 149,90</div><div class="small mt-1">Campanhas ilimitadas e destaque</div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="cta-band d-flex flex-wrap justify-content-between align-items-center gap-4">
+    <div>
+      <h2 class="mb-2">Publique sua primeira campanha hoje.</h2>
+      <p class="mb-0 text-white-50">Crie a conta, complete o perfil e receba propostas de criadores validados.</p>
+    </div>
+    <a href="{% url 'accounts:register' %}" class="btn btn-cta-dark btn-lg px-4">Criar conta</a>
+  </div>
+</section>
+
+{% endblock %}

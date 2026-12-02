@@ -1,0 +1,28 @@
+{% extends "base/base.html" %}
+{% block title %}{{ profile.user.full_name }}{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card p-4">
+    <div class="d-flex align-items-start gap-4 mb-3">
+      <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white fw-bold" style="width:70px;height:70px;font-size:1.5rem;">
+        {{ profile.user.full_name|first }}
+      </div>
+      <div>
+        <h3 class="fw-bold mb-0">{{ profile.user.full_name }}
+          {% if profile.is_verified %}<span class="badge bg-success ms-1"><i class="bi bi-patch-check"></i> Verificado</span>{% endif %}
+          {% if profile.is_featured %}<span class="badge bg-warning text-dark ms-1">⭐ Destaque</span>{% endif %}
+        </h3>
+        <span class="badge bg-primary me-2">{{ profile.get_promoter_type_display }}</span>
+        <small class="text-muted">{{ profile.city }}, {{ profile.state }}</small>
+        <div class="text-warning mt-1">
+          {% for i in "12345" %}★{% endfor %}
+          <small class="text-muted">({{ profile.average_rating }}) · {{ profile.total_campaigns_completed }} campanhas</small>
+        </div>
+      </div>
+    </div>
+    <p>{{ profile.bio }}</p>
+    {% if profile.niche %}<p><strong>Nicho:</strong> {{ profile.niche }}</p>{% endif %}
+    <p><strong>Valor médio:</strong> {{ profile.average_price|brl }}</p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base/base.html" %}
+{% block title %}Proposta — {{ proposal.promoter.user.full_name }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+  <div class="col-md-8">
+    <div class="card p-4">
+      <div class="d-flex justify-content-between mb-3">
+        <h4 class="fw-bold">Proposta de {{ proposal.promoter.user.full_name }}</h4>
+        <span class="badge bg-primary">{{ proposal.get_status_display }}</span>
+      </div>
+      <p><strong>Campanha:</strong> {{ proposal.campaign.name }}</p>
+      <p><strong>Valor proposto:</strong> {{ proposal.proposed_value|brl }}</p>
+      <p><strong>Prazo:</strong> {{ proposal.estimated_delivery_days }} dias</p>
+      <hr>
+      <h6 class="fw-bold">Carta de apresentação</h6>
+      <p>{{ proposal.cover_letter }}</p>
+      {% if proposal.approach %}
+      <h6 class="fw-bold">Como pretende divulgar</h6>
+      <p>{{ proposal.approach }}</p>
+      {% endif %}
+      {% if proposal.status == 'sent' %}
+      <div class="d-flex gap-2 mt-3">
+        <a href="{% url 'proposals:approve' proposal.pk %}" class="btn btn-success" onclick="return confirm('Aprovar?')"><i class="bi bi-check-lg me-1"></i>Aprovar</a>
+        <a href="{% url 'proposals:reject' proposal.pk %}" class="btn btn-outline-danger"><i class="bi bi-x-lg me-1"></i>Recusar</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

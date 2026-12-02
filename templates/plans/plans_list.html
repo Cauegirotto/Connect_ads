@@ -1,0 +1,95 @@
+{% extends "base/base.html" %}
+{% block title %}Planos — ConnectAds{% endblock %}
+{% block content %}
+<div class="text-center mb-5">
+  <h2 class="fw-bold">Escolha seu plano</h2>
+  <p class="text-muted">Escale suas campanhas com o plano certo para sua empresa</p>
+</div>
+<div class="row g-4 justify-content-center mb-5">
+
+  <!-- FREE -->
+  <div class="col-md-4">
+    <div class="card h-100 {% if current_plan.plan.plan_type == 'free' %}border-primary{% endif %}">
+      <div class="card-body text-center p-4">
+        <h5 class="fw-bold">Free</h5>
+        <div class="display-5 fw-bold my-3">R$ 0<small class="fs-6 text-muted">/mês</small></div>
+        <ul class="list-unstyled text-start mb-4">
+          <li class="mb-2"><i class="bi bi-check2-circle text-primary me-2"></i>4 campanhas por mês</li>
+          <li class="mb-2"><i class="bi bi-check2-circle text-primary me-2"></i>Ver insights dos influenciadores</li>
+          <li class="mb-2"><i class="bi bi-x-circle text-secondary me-2"></i>Destacar campanhas</li>
+          <li class="mb-2"><i class="bi bi-x-circle text-secondary me-2"></i>Influenciadores verificados</li>
+          <li class="mb-2"><i class="bi bi-percent text-primary me-2"></i>Comissão: 10% por transação</li>
+        </ul>
+        {% if current_plan.plan.plan_type == 'free' %}
+          <button class="btn btn-outline-primary w-100" disabled>Plano atual</button>
+        {% else %}
+          <a href="{% url 'plans:subscribe' 'free' %}" class="btn btn-outline-primary w-100">Começar grátis</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- ESSENTIAL -->
+  <div class="col-md-4">
+    <div class="card h-100 border-primary shadow {% if current_plan.plan.plan_type == 'essential' %}border-3{% endif %}">
+      <div class="card-header bg-primary text-white text-center fw-bold py-2">Mais popular</div>
+      <div class="card-body text-center p-4">
+        <h5 class="fw-bold">Essential</h5>
+        <div class="display-5 fw-bold my-3">R$ 69<small class="fs-6">,90<span class="text-muted">/mês</span></small></div>
+        <ul class="list-unstyled text-start mb-4">
+          <li class="mb-2"><i class="bi bi-check2-circle text-primary me-2"></i>12 campanhas por mês</li>
+          <li class="mb-2"><i class="bi bi-check2-circle text-primary me-2"></i>Ver insights dos influenciadores</li>
+          <li class="mb-2"><i class="bi bi-check2-circle text-primary me-2"></i>Destacar campanhas</li>
+          <li class="mb-2"><i class="bi bi-check2-circle text-primary me-2"></i>Influenciadores verificados</li>
+          <li class="mb-2"><i class="bi bi-percent text-primary me-2"></i>Comissão: começa em 10%, cai até 4%</li>
+        </ul>
+        {% if current_plan.plan.plan_type == 'essential' %}
+          <button class="btn btn-primary w-100" disabled>Plano atual</button>
+        {% else %}
+          <a href="{% url 'plans:subscribe' 'essential' %}" class="btn btn-primary w-100">Assinar Essential</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- DELUXE -->
+  <div class="col-md-4">
+    <div class="card h-100 {% if current_plan.plan.plan_type == 'deluxe' %}border-warning{% endif %}">
+      <div class="card-header text-center fw-bold py-2" style="background:var(--g-violet);color:#fff;border-radius:20px 20px 0 0;">Deluxe Plus</div>
+      <div class="card-body text-center p-4">
+        <h5 class="fw-bold">Deluxe Plus</h5>
+        <div class="display-5 fw-bold my-3">R$ 149<small class="fs-6">,90<span class="text-muted">/mês</span></small></div>
+        <ul class="list-unstyled text-start mb-4">
+          <li class="mb-2"><i class="bi bi-check2-circle text-primary me-2"></i>Campanhas ilimitadas</li>
+          <li class="mb-2"><i class="bi bi-check2-circle text-primary me-2"></i>Ver insights dos influenciadores</li>
+          <li class="mb-2"><i class="bi bi-check2-circle text-primary me-2"></i>Destacar campanhas</li>
+          <li class="mb-2"><i class="bi bi-check2-circle text-primary me-2"></i>Influenciadores verificados</li>
+          <li class="mb-2"><i class="bi bi-percent text-primary me-2"></i>Comissão: cai até 4% com volume</li>
+        </ul>
+        {% if current_plan.plan.plan_type == 'deluxe' %}
+          <button class="btn btn-warning w-100 text-dark" disabled>Plano atual</button>
+        {% else %}
+          <a href="{% url 'plans:subscribe' 'deluxe' %}" class="btn btn-warning w-100 text-dark fw-bold">Assinar Deluxe Plus</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tabela de comissões -->
+<div class="card p-4 mx-auto" style="max-width:600px;">
+  <h5 class="fw-bold text-center mb-3"><i class="bi bi-percent text-primary me-2"></i>Comissão progressiva por volume</h5>
+  <table class="table table-bordered text-center">
+    <thead class="table-dark">
+      <tr><th>Campanhas no mês</th><th>Comissão da plataforma</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1 – 3 campanhas</td><td class="text-danger fw-bold">10%</td></tr>
+      <tr><td>4 – 6 campanhas</td><td class="text-warning fw-bold">8%</td></tr>
+      <tr><td>7 – 10 campanhas</td><td class="text-primary fw-bold">6%</td></tr>
+      <tr><td>11+ campanhas</td><td class="text-success fw-bold">4%</td></tr>
+    </tbody>
+  </table>
+  <p class="text-muted small text-center">A comissão é descontada do influenciador e adicionada para a empresa separadamente.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base/base.html" %}
+{% block title %}Enviar Entrega{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+  <div class="col-md-7">
+    <div class="card mb-3 p-3 bg-light">
+      <h6 class="fw-bold mb-1">Campanha: {{ proposal.campaign.name }}</h6>
+      <p class="mb-0 text-muted small">{{ proposal.campaign.company.company_name }}</p>
+    </div>
+    <div class="card p-4">
+      <h4 class="fw-bold mb-4">Enviar Entrega</h4>
+      <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-3">
+          <label class="form-label fw-semibold">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<div class="text-danger small">{{ field.errors.0 }}</div>{% endif %}
+        </div>
+        {% endfor %}
+        <div class="d-flex gap-2 mt-2">
+          <button class="btn btn-success px-4"><i class="bi bi-send me-2"></i>Enviar entrega</button>
+          <a href="{% url 'proposals:sent' %}" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base/base.html" %}
+{% block title %}Meus Insights{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-4">Meus Insights Validados</h3>
+{% if insights %}
+<div class="row g-3">
+  {% for insight in insights %}
+  <div class="col-md-6">
+    <div class="card p-4">
+      <div class="d-flex justify-content-between mb-3">
+        <h6 class="fw-bold mb-0">{{ insight.social_handle }} — {{ insight.get_platform_display }}</h6>
+        <span class="badge bg-{% if insight.status == 'approved' %}success{% elif insight.status == 'suspicious' %}warning text-dark{% elif insight.status == 'rejected' %}danger{% else %}secondary{% endif %}">
+          {{ insight.get_status_display }}
+        </span>
+      </div>
+      <ul class="list-unstyled small mb-3">
+        <li><strong>Seguidores:</strong> {{ insight.declared_followers|floatformat:"0" }}</li>
+        <li><strong>Média de curtidas:</strong> {{ insight.declared_avg_likes }}</li>
+        <li><strong>Engajamento:</strong> {{ insight.declared_engagement_rate }}%</li>
+        {% if insight.fake_followers_score %}<li><strong>Score de seguidores falsos:</strong> {{ insight.fake_followers_score }}%</li>{% endif %}
+      </ul>
+      {% if insight.analysis_notes %}
+      <div class="alert alert-{% if insight.status == 'approved' %}success{% else %}warning{% endif %} small py-2">
+        {{ insight.analysis_notes }}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5 text-muted">
+  <i class="bi bi-shield-x fs-1 d-block mb-3"></i>
+  <p>Você ainda não validou seus insights.</p>
+  <a href="{% url 'insights:submit' %}" class="btn btn-primary">Validar agora</a>
+</div>
+{% endif %}
+{% endblock %}
